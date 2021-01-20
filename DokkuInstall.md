@@ -50,9 +50,20 @@ For all the superusers you need, run
 dokku --rm-container run APPNAME python manage.py createsuperuser
 ```
 
-Need to add types
+Need to add types - run on server:
 
-TODO
+```
+dokku postgres:connect APPNAME-database
+```
+
+Then run the SQL
+```
+INSERT INTO jsondataferret_type (public_id, title, created) VALUES ('project','Project',CURRENT_TIMESTAMP );
+INSERT INTO jsondataferret_type (public_id, title, created) VALUES ('organisation','Organisation',CURRENT_TIMESTAMP );
+INSERT INTO jsondataferret_type (public_id, title, created) VALUES ('fund','Fund',CURRENT_TIMESTAMP );
+```
+
+TODO this requires user interaction; can we run this as one bash command line? So we can script it later.
 
 You need to configure cron, on the server, on user `dokku`, add to the crontab:
 
