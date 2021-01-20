@@ -12,6 +12,8 @@ dokku plugin:install https://github.com/dokku/dokku-letsencrypt.git
 dokku plugin:install  https://github.com/dokku/dokku-rabbitmq.git rabbitmq
 ```
 
+TODO that option to autorenew certs
+
 ## Install
 
 For every app run on Dokku server:
