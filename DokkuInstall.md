@@ -23,7 +23,7 @@ dokku config:set APPNAME SECRET_KEY=?????????????????????
 dokku postgres:create APPNAME-database
 dokku postgres:link APPNAME-database APPNAME
 dokku rabbitmq:create APPNAME-rabbitmq
-dokku rabbitmq:link iAPPNAME-rabbitmq APPNAME -a CLOUDAMQP_URL
+dokku rabbitmq:link APPNAME-rabbitmq APPNAME -a CLOUDAMQP_URL
 
 ```
 
