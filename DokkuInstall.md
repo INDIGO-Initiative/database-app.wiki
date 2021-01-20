@@ -54,4 +54,14 @@ TODO
 
 Setup database exports and backups; run `dokku postgres:export APPNAME > FILENAME` and backup FILENAME.
 
+## Remove
 
+Run on Dokku server:
+
+```
+dokku apps:destroy APPNAME
+dokku postgres:destroy APPNAME-database
+dokku rabbitmq:destroy APPNAME-rabbitmq
+```
+
+And remove cron entries.
