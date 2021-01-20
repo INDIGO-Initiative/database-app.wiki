@@ -1,0 +1,57 @@
+# Installing on Dokku
+
+This is work in progress instructions
+
+## Dokku requirements
+
+Dokku needs some plugins:
+
+```
+dokku plugin:install https://github.com/dokku/dokku-postgres.git
+dokku plugin:install https://github.com/dokku/dokku-letsencrypt.git
+dokku plugin:install  https://github.com/dokku/dokku-rabbitmq.git rabbitmq
+```
+
+## Install
+
+For every app run on Dokku server:
+
+```
+dokku apps:create APPNAME
+dokku config:set APPNAME ON_HEROKU=1
+dokku config:set APPNAME SECRET_KEY=?????????????????????
+dokku postgres:create APPNAME-database
+dokku postgres:link APPNAME-database APPNAME
+dokku rabbitmq:create APPNAME-rabbitmq
+dokku rabbitmq:link iAPPNAME-rabbitmq APPNAME -a CLOUDAMQP_URL
+
+```
+
+Then do a deploy - make sure your dev machine has it's SSH keys set up with Dokku correctly then in the git repo do
+
+```
+git remote add dokku dokku@SERVERNAME:APPNAME
+git push hokku BRANCHNAME:master
+```
+
+
+Then run on Dokku server:
+
+```
+dokku letsencrypt APPNAME
+dokku ps:scale APPNAME web=1 worker=1
+```
+
+For all the superusers you need, run 
+```
+dokku --rm-container run APPNAME python manage.py createsuperuser
+```
+
+You need to configure cron, on the server, on user `dokku`, add to the crontab:
+
+TODO
+
+
+Setup database exports and backups; run `dokku postgres:export APPNAME > FILENAME` and backup FILENAME.
+
+
