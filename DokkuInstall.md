@@ -51,6 +51,9 @@ You need to configure cron, on the server, on user `dokku`, add to the crontab:
 
 TODO
 
+Set up other environment vars, S3, etc
+
+TODO
 
 Setup database exports and backups; run `dokku postgres:export APPNAME > FILENAME` and backup FILENAME.
 
