@@ -38,6 +38,7 @@ git push dokku BRANCHNAME:master
 Then run on Dokku server:
 
 ```
+dokku config:set --no-restart APPNAME DOKKU_LETSENCRYPT_EMAIL=????????????????????????
 dokku letsencrypt APPNAME
 dokku ps:scale APPNAME web=1 worker=1
 ```
@@ -46,6 +47,10 @@ For all the superusers you need, run
 ```
 dokku --rm-container run APPNAME python manage.py createsuperuser
 ```
+
+Need to add types
+
+TODO
 
 You need to configure cron, on the server, on user `dokku`, add to the crontab:
 
