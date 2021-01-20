@@ -31,7 +31,7 @@ Then do a deploy - make sure your dev machine has it's SSH keys set up with Dokk
 
 ```
 git remote add dokku dokku@SERVERNAME:APPNAME
-git push hokku BRANCHNAME:master
+git push dokku BRANCHNAME:master
 ```
 
 
